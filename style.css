@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light dark;
+  --sky: #e8eff0;
+  --panel: #fbfdfd;
+  --ink: #10252b;
+  --soft: #4c6369;
+  --line: #8aa0a5;
+  --teal: #0b6468;
+  --on-teal: #f4fffe;
+  --day: #b9d7d8;
+  --night: #5d7a80;
+  --amber: #d98900;
+  --alert: #9d2f14;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #0e191d;
+    --panel: #15242a;
+    --ink: #e8f3f3;
+    --soft: #a3bbc0;
+    --line: #5b747a;
+    --teal: #6fd0d1;
+    --on-teal: #06211f;
+    --day: #3f6b70;
+    --night: #233940;
+    --amber: #ffbb3d;
+    --alert: #ff9a7d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 52rem;
+  padding: 1.5rem 1rem 2rem;
+  background: var(--sky);
+  color: var(--ink);
+  font: 1rem/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 300;
+}
+
+header p {
+  margin: 0.2rem 0 1.25rem;
+  color: var(--soft);
+}
+
+.pick,
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+label {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.grow {
+  flex: 1 1 14rem;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  border-radius: 4px 4px 0 0;
+  background: var(--panel);
+  color: var(--ink);
+  font: 1.1rem "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  min-height: 46px;
+  padding: 0 1.3rem;
+  border: 2px solid var(--teal);
+  border-radius: 23px;
+  background: var(--teal);
+  color: var(--on-teal);
+  font: 600 1rem "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button.copy,
+button.remove {
+  background: transparent;
+  color: var(--teal);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--alert);
+  font-weight: 600;
+}
+
+.error:empty,
+.note:empty,
+.status:empty {
+  display: none;
+}
+
+.note {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--amber);
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+fieldset input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--teal);
+}
+
+.places {
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name clock" "day clock" "strip strip" "remove remove";
+  column-gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.name {
+  grid-area: name;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.offset {
+  margin-left: 0.6rem;
+  color: var(--soft);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.clock {
+  grid-area: clock;
+  align-self: center;
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.day {
+  grid-area: day;
+  margin: 0;
+  color: var(--soft);
+}
+
+.day.differs {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.strip {
+  grid-area: strip;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 0.5rem;
+}
+
+.cell {
+  height: 0.6rem;
+  background: var(--day);
+}
+
+.cell.night {
+  background: var(--night);
+}
+
+.cell.now {
+  background: var(--amber);
+  transform: scaleY(1.9);
+}
+
+.remove {
+  grid-area: remove;
+  justify-self: end;
+  margin-top: 0.5rem;
+  border-color: transparent;
+}
+
+footer {
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 30rem) {
+  .pick label:not(.grow) {
+    flex: 1 1 8rem;
+  }
+
+  .clock {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

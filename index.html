@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#e8eff0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e191d" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Pick a time in one place and see what it is for everyone else.">
+  <title>My time, yours</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>My time, yours</h1>
+    <p>Pick a time in one place and see what it is for the others.</p>
+  </header>
+
+  <noscript><p class="error">This page needs JavaScript to work out the times.</p></noscript>
+
+  <main>
+    <form id="pick" class="pick" novalidate>
+      <label>
+        <span>Date</span>
+        <input type="date" id="date" min="1900-01-01" max="9998-12-31">
+      </label>
+      <label>
+        <span>Time</span>
+        <input type="time" id="time">
+      </label>
+      <label class="grow">
+        <span>In</span>
+        <input type="text" id="from" list="zones" autocomplete="off">
+      </label>
+    </form>
+    <p class="error" id="error" role="alert"></p>
+    <p class="note" id="note" aria-live="polite"></p>
+    <fieldset id="twice" hidden>
+      <legend>Which one?</legend>
+      <label><input type="radio" name="which" id="first"> <span id="first-label">The first time</span></label>
+      <label><input type="radio" name="which" id="second"> <span id="second-label">The second time</span></label>
+    </fieldset>
+
+    <ul class="places" id="rows" aria-live="polite"></ul>
+
+    <form id="add" class="add" novalidate>
+      <label class="grow">
+        <span>Add a place</span>
+        <input type="text" id="place" list="zones" autocomplete="off" placeholder="City, for example Tokyo">
+      </label>
+      <button type="submit">Add</button>
+    </form>
+    <p class="error" id="add-error" role="alert"></p>
+
+    <p><button type="button" class="copy" id="copy">Copy link</button></p>
+    <p class="status" id="status" role="status"></p>
+    <datalist id="zones"></datalist>
+  </main>
+
+  <footer>
+    <p>Times come from the time zone rules built into your browser. The part of the address after # holds the moment and the places, and is not sent to the server.</p>
+  </footer>
+</body>
+</html>
